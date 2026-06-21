@@ -1,8 +1,10 @@
 import math
-import random
+import random as rd
 import time
 import pygame
 import settings
+
+sys_random = rd.SystemRandom()
 
 class Obstacle:
     """Represents a falling obstacle (asteroid) that damages the player."""
@@ -11,22 +13,22 @@ class Obstacle:
         self.y = y
         self.vy = speed
         # Slight horizontal drift to make tracking engaging
-        self.vx = random.uniform(-1.0, 1.0)
+        self.vx = sys_random.uniform(-1.0, 1.0)
         self.radius = radius
         self.color = settings.COLOR_MAGENTA
 
         # Generate unique jagged asteroid shape vertices relative to center
         self.vertices = []
-        self.num_points = random.randint(6, 10)
+        self.num_points = sys_random.randint(6, 10)
         for i in range(self.num_points):
             angle = i * (2.0 * math.pi / self.num_points)
             # Vary radius slightly per vertex to make it look rocky/irregular
-            r = self.radius * random.uniform(0.75, 1.25)
+            r = self.radius * sys_random.uniform(0.75, 1.25)
             self.vertices.append((math.cos(angle) * r, math.sin(angle) * r))
 
         # Rotation parameters
         self.angle = 0.0
-        self.rot_speed = random.uniform(-2.0, 2.0)
+        self.rot_speed = sys_random.uniform(-2.0, 2.0)
 
     def update(self, dt: float) -> bool:
         """Updates position and rotation. Returns True if off-screen."""
@@ -140,10 +142,10 @@ class ObstacleManager:
             self.obstacle_spawn_timer = 0.0
             
             # Spawn at random X at top
-            x = random.randint(settings.OBSTACLE_MAX_RADIUS, settings.SCREEN_WIDTH - settings.OBSTACLE_MAX_RADIUS)
+            x = sys_random.randint(settings.OBSTACLE_MAX_RADIUS, settings.SCREEN_WIDTH - settings.OBSTACLE_MAX_RADIUS)
             y = -settings.OBSTACLE_MAX_RADIUS
-            speed = random.uniform(settings.OBSTACLE_MIN_SPEED, settings.OBSTACLE_MAX_SPEED) * speed_mult
-            radius = random.randint(settings.OBSTACLE_MIN_RADIUS, settings.OBSTACLE_MAX_RADIUS)
+            speed = sys_random.uniform(settings.OBSTACLE_MIN_SPEED, settings.OBSTACLE_MAX_SPEED) * speed_mult
+            radius = sys_random.randint(settings.OBSTACLE_MIN_RADIUS, settings.OBSTACLE_MAX_RADIUS)
             
             self.obstacles.append(Obstacle(x, y, speed, radius))
 
@@ -153,7 +155,7 @@ class ObstacleManager:
         if self.gem_spawn_timer >= scaled_gem_interval:
             self.gem_spawn_timer = 0.0
             
-            x = random.randint(settings.GEM_RADIUS, settings.SCREEN_WIDTH - settings.GEM_RADIUS)
+            x = sys_random.randint(settings.GEM_RADIUS, settings.SCREEN_WIDTH - settings.GEM_RADIUS)
             y = -settings.GEM_RADIUS
             speed = settings.GEM_SPEED * speed_mult
             

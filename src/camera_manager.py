@@ -7,7 +7,7 @@ import settings
 
 class CameraManager:
     """Manages the webcam capture and hand tracking in a separate background thread."""
-    def __init__(self, cam_index: int = None):
+    def __init__(self, cam_index: int = 0):
         self.cam_index = settings.CAM_INDEX if cam_index is None else cam_index
         self.cap = None
         self.tracker = None
@@ -19,7 +19,7 @@ class CameraManager:
         self.latest_frame = None
         self.latest_coords = None
         self.is_hand_detected = False
-        self.latest_landmarks = []
+        self.latest_landmarks: list = []
         self.is_connected = False
         self.has_error = False
         self.error_message = ""

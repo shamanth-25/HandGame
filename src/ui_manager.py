@@ -1,8 +1,10 @@
 import math
-import random
+import random as rd
 import time
 import pygame
 import settings
+
+sys_random = rd.SystemRandom()
 
 class UIManager:
     """Handles rendering of all UI screens, HUD elements, overlays, and background grids."""
@@ -18,7 +20,7 @@ class UIManager:
                 self.fonts["medium"] = pygame.font.SysFont(font_name, settings.FONT_MEDIUM_SIZE, bold=False)
                 self.fonts["small"] = pygame.font.SysFont(font_name, settings.FONT_SMALL_SIZE, bold=False)
                 break
-            except Exception:
+            except Exception:  # nosec B112
                 continue
 
         self.grid_offset = 0.0
@@ -30,9 +32,9 @@ class UIManager:
         self.stars = []
         for _ in range(60):
             self.stars.append({
-                "x": random.uniform(0, settings.SCREEN_WIDTH),
-                "y": random.uniform(0, settings.SCREEN_HEIGHT),
-                "speed": random.uniform(0.4, 1.8)
+                "x": sys_random.uniform(0, settings.SCREEN_WIDTH),
+                "y": sys_random.uniform(0, settings.SCREEN_HEIGHT),
+                "speed": sys_random.uniform(0.4, 1.8)
             })
 
     def update_background(self, dt: float):
@@ -46,7 +48,7 @@ class UIManager:
             star["y"] += star["speed"] * 60 * dt
             if star["y"] > settings.SCREEN_HEIGHT:
                 star["y"] = 0
-                star["x"] = random.uniform(0, settings.SCREEN_WIDTH)
+                star["x"] = sys_random.uniform(0, settings.SCREEN_WIDTH)
 
     def draw_background(self, screen: pygame.Surface):
         """Draws the dark grid background and scrolling stars."""
@@ -127,7 +129,7 @@ class UIManager:
             try:
                 cam_surface = pygame.image.frombuffer(cam_frame.tobytes(), (cam_w, cam_h), "RGB")
                 screen.blit(cam_surface, (cam_x, cam_y))
-            except Exception as e:
+            except Exception:
                 # Fallback in case of buffer size mismatch
                 pygame.draw.rect(screen, (30, 30, 40), (cam_x, cam_y, cam_w, cam_h))
                 err_lbl = self.fonts["small"].render("ERR", True, settings.COLOR_RED)

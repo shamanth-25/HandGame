@@ -1,0 +1,17 @@
+[project]
+name = "neon-finger-game"
+version = "1.0.0"
+description = "Neon Finger Tracking Arcade Game using OpenCV, MediaPipe, and Pygame"
+dependencies = [
+    "opencv-python==4.13.0.92",
+    "mediapipe==0.10.35",
+    "pygame==2.6.1",
+    "numpy==2.4.6",
+]
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = "-ra -q"
+testpaths = [
+    "tests",
+]

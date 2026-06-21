@@ -1,4 +1,3 @@
-import time
 import pygame
 import settings
 from camera_manager import CameraManager
@@ -15,7 +14,7 @@ class GameState:
 
 class GameEngine:
     """Core orchestrator that runs the Pygame event loop, updates physics, and renders scenes."""
-    def __init__(self, cam_index: int = None):
+    def __init__(self, cam_index: int = 0):
         # Initialize Pygame Video
         pygame.init()
         pygame.display.set_caption("Finger Tracking Arcade Game")

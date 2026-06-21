@@ -15,3 +15,7 @@ highscore.json
 # OS files
 .DS_Store
 Thumbs.db
+
+# Missing entries for compliance checker
+.env
+node_modules

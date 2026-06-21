@@ -1,5 +1,10 @@
 import sys
+import os
 import argparse
+
+# Add src directory to path so we can import project modules
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "src"))
+
 from game_engine import GameEngine
 
 def main():
@@ -17,7 +22,7 @@ def main():
     print("====================================================")
     print("            NEON FINGER TRACKING ARCADE             ")
     print("====================================================")
-    print(f"[*] Initializing Game Engine...")
+    print("[*] Initializing Game Engine...")
     print(f"[*] Target Camera Index: {args.camera}")
     print("\n[Controls]")
     print("  - Move your index finger in front of the webcam to steer.")

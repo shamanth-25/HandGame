@@ -12,18 +12,20 @@ class LowPassFilter:
     """A simple first-order low-pass filter."""
     def __init__(self, alpha: float):
         self.__alpha = alpha
-        self.__y = None
+        self.__y: float | None = None
 
-    def __call__(self, x: float, alpha: float = None) -> float:
+    def __call__(self, x: float, alpha: float | None = None) -> float:
         if alpha is not None:
             self.__alpha = alpha
         if self.__y is None:
             self.__y = x
         else:
             self.__y = self.__alpha * x + (1.0 - self.__alpha) * self.__y
+        if self.__y is None:
+            return x
         return self.__y
 
-    def last_value(self) -> float:
+    def last_value(self) -> float | None:
         return self.__y
 
     def reset(self):
@@ -39,14 +41,14 @@ class OneEuroFilter:
         self.__dcutoff = dcutoff
         self.__x = LowPassFilter(self.__alpha(mincutoff))
         self.__dx = LowPassFilter(self.__alpha(dcutoff))
-        self.__lasttime = None
+        self.__lasttime: float | None = None
 
     def __alpha(self, cutoff: float) -> float:
         te = 1.0 / self.__freq
         tau = 1.0 / (2.0 * math.pi * cutoff)
         return 1.0 / (1.0 + tau / te)
 
-    def __call__(self, x: float, timestamp: float = None) -> float:
+    def __call__(self, x: float, timestamp: float | None = None) -> float:
         # Estimate the frequency if timestamp is provided
         if timestamp is not None and self.__lasttime is not None:
             dt = timestamp - self.__lasttime
@@ -77,7 +79,7 @@ class OneEuroFilter2D:
         self.filter_x = OneEuroFilter(freq, mincutoff, beta, dcutoff)
         self.filter_y = OneEuroFilter(freq, mincutoff, beta, dcutoff)
 
-    def __call__(self, x: float, y: float, timestamp: float = None) -> tuple[float, float]:
+    def __call__(self, x: float, y: float, timestamp: float | None = None) -> tuple[float, float]:
         smoothed_x = self.filter_x(x, timestamp)
         smoothed_y = self.filter_y(y, timestamp)
         return smoothed_x, smoothed_y
@@ -101,8 +103,8 @@ class HandTracker:
     ]
 
     def __init__(self):
-        # Resolve path to the pre-downloaded hand landmarker model
-        model_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "hand_landmarker.task")
+        # Resolve path to the pre-downloaded hand landmarker model at project root
+        model_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "hand_landmarker.task")
         
         # Configure the landmarker Options
         base_options = python.BaseOptions(model_asset_path=model_path)

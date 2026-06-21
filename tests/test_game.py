@@ -1,3 +1,4 @@
+# ruff: noqa: E402
 import os
 import sys
 import unittest
@@ -7,15 +8,15 @@ import numpy as np
 # Force Pygame to use the dummy video driver for headless testing
 os.environ["SDL_VIDEODRIVER"] = "dummy"
 
-# Add parent directory to path so we can import project modules
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# Add src directory to path so we can import project modules
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
 
 import settings
 # Redirect high score file path to a temp location during tests
 temp_dir = tempfile.TemporaryDirectory()
 settings.HIGH_SCORE_FILE = os.path.join(temp_dir.name, "test_highscore.json")
 
-from hand_tracker import OneEuroFilter, OneEuroFilter2D, HandTracker
+from hand_tracker import OneEuroFilter, HandTracker
 from score_manager import ScoreManager
 from player import Player
 from obstacle_manager import ObstacleManager, Obstacle, Collectible
