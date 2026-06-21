@@ -1,0 +1,17 @@
+# Virtual Environment
+venv/
+.venv/
+env/
+
+# Python caching
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Game saves & local state
+highscore.json
+
+# OS files
+.DS_Store
+Thumbs.db
